@@ -1,26 +1,110 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+button {
+  cursor: pointer;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+body{
+  background-color: black;
+  color: white;
+  overflow-y: hidden;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+::-webkit-scrollbar {
+  width: 12px;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+::-webkit-scrollbar-track {
+  background: #121212;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #595959;
+  border-radius: 0px;
+  transition: background-color 0.5s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: hsla(0, 0%, 72%, 0.795);
+}
+
+
+
+@font-face {
+  font-family: 'SpotifyMix-Regular';
+  src: url('../fonts/SpotifyMix-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'SpotifyMix-Thin';
+  src: url('../fonts/SpotifyMix-Thin.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'SpotifyMix-Light';
+  src: url('../fonts/SpotifyMix-Light.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+@font-face {
+  font-family: 'SpotifyMix-Medium';
+  src: url('../fonts/SpotifyMix-Medium.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'SpotifyMix-Bold';
+  src: url('../fonts/SpotifyMix-Bold.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+@font-face {
+  font-family: 'SpotifyMix-Extrabold';
+  src: url('../fonts/SpotifyMix-Extrabold.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'SpotifyMix-Ultra';
+  src: url('../fonts/SpotifyMix-Ultra.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+.sportifyRegular {
+  font-family: 'SpotifyMix-Regular', sans-serif;
+}
+
+.sportifyThin {
+  font-family: 'SpotifyMix-Thin', sans-serif;
+}
+
+.sportifyLight {
+  font-family: 'SpotifyMix-Light', sans-serif;
+}
+
+.sportifyMedium {
+  font-family: 'SpotifyMix-Medium', sans-serif;
+}
+
+.sportifyBold {
+  font-family: 'SpotifyMix-Bold', sans-serif;
+}
+
+.sportifyExtrabold {
+  font-family: 'SpotifyMix-Extrabold', sans-serif;
+}
+
+.sportifyUltra {
+  font-family: 'SpotifyMix-Ultra', sans-serif;
 }
