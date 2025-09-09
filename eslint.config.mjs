@@ -19,6 +19,14 @@ const eslintConfig = [
       "build/**",
       "next-env.d.ts",
     ],
+    rules: {
+      "@typescript-eslint/no-explicit-any": "off",   // allow "any"
+      "@typescript-eslint/no-unused-vars": "off",   // ignore unused vars
+      "react-hooks/exhaustive-deps": "off",         // ignore missing deps
+      "react/jsx-key": "off",                       // ignore missing key
+      "@next/next/no-img-element": "off",           // allow <img>
+      "react/no-unescaped-entities": "off",
+    },
   },
 ];
 

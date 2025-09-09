@@ -22,4 +22,4 @@ const SideHeaderToggle: React.FC<SideHeaderToggle> = ({ show, toggle, setToggle 
     )
 }
 
-export default SideHeaderToggle
+export default SideHeaderToggle;

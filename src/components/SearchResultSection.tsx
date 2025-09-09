@@ -56,7 +56,7 @@ import netflix from '@/assets/browsing_images/netflix.jpg'
 import glow from '@/assets/browsing_images/glow.jpg'
 import musicTalk from '@/assets/browsing_images/music-talk.jpg'
 import tastemakers from '@/assets/browsing_images/tastemakers.png'
-import Error from '@/components/error'
+import Error from '@/components/Error'
 import { addAudio } from '@/redux/slices/audioSlice';
 import { FaPlay } from 'react-icons/fa6';
 import Link from 'next/link';
@@ -355,7 +355,7 @@ const SearchResultSection: React.FC<SearchResultSectionProp> = ({ showCard, setS
         }
     ];
 
-    const inputValue = useSelector((state) => state.input.value);
+    const inputValue = useSelector((state:any) => state.input.value);
     console.log(inputValue)
 
     useEffect(() => {
@@ -417,7 +417,7 @@ const SearchResultSection: React.FC<SearchResultSectionProp> = ({ showCard, setS
                     {showCard && <div className='flex flex-col gap-5'>
                         <h1 className="text-[22px] sportifyBold">Browse all</h1>
                         <div className='grid lg:grid-cols-4 sm:grid-cols-3 grid-cols-2 items-center sm:gap-6 gap-3'>
-                            {items2.map((value, index) => {
+                            {items2.map((value:any, index:number) => {
                                 return <BrowsingCard key={index} title={value.title} src={value.src} bgColor={value.bgColor} />
                             })}
                         </div>
@@ -479,7 +479,7 @@ const SearchResultSection: React.FC<SearchResultSectionProp> = ({ showCard, setS
                                                     </tr>
                                                 </thead>
                                                 <tbody>
-                                                    {data.slice(1).map((value, index) => (
+                                                    {data.slice(1).map((value:any, index:number) => (
                                                         <tr key={index} className="hover:bg-[#3b3a3a79] transition group">
                                                             <td className="flex items-center sm:gap-4 gap-2 lg:pl-6 py-2 relative pr-2">
                                                                 <div className="absolute left-3 top-6 w-6 hidden lg:flex justify-center">
@@ -516,7 +516,7 @@ const SearchResultSection: React.FC<SearchResultSectionProp> = ({ showCard, setS
 
                                         </div>
                                         <div className='mt-5'>
-                                            <CardCollection heading={'You might also like'} api={'https://discoveryprovider2.audius.co/v1/tracks/search?query=i am lost&app_name=MyApp'} />
+                                            <CardCollection heading={'i am lost'} api={'https://discoveryprovider2.audius.co/v1/tracks/search?query=i am lost&app_name=MyApp'} />
                                         </div>
                                     </div>
                                 </div>

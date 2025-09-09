@@ -13,15 +13,9 @@ import { useSelector } from 'react-redux'
 import { Slider } from "@/components/ui/slider"
 import { IoIosArrowDown } from "react-icons/io";
 import Link from 'next/link';
-import { color, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 
-type SongPlayBarProp = {
-    img: string,
-    songName: string,
-    name: string
-}
-
-const SongPlayBar: React.FC<SongPlayBarProp> = ({ img, songName, name }) => {
+const SongPlayBar = () => {
     const trackId = useSelector((state: any) => state.audio.data?.id);
     const imageURL = useSelector((state: any) => state.audio.data?.artwork?.["1000x1000"]);
     const songNames = useSelector((state: any) => state.audio.data?.title);

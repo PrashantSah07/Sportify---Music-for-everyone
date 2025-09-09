@@ -1,9 +1,8 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import { FaPlay } from "react-icons/fa";
 import { motion, AnimatePresence } from 'framer-motion'
 import { addAudio } from '@/redux/slices/audioSlice';
-import { useSelector, useDispatch } from "react-redux";
-import Link from 'next/link';
+import { useDispatch } from "react-redux";
 import { useRouter } from 'next/navigation';
 
 type CardProp = {

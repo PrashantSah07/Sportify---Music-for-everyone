@@ -10,7 +10,7 @@ const Loading2: React.FC<LoadingCount> = ({ loadingCount }) => {
         <>
             {array.map((_, index) => {
                 return (
-                    <div className="rounded-sm w-[200px] h-[250px] bg-gradient-to-b from-[#121212] to-[#1f1f1f] animate-pulse" />
+                    <div key={index} className="rounded-sm w-[200px] h-[250px] bg-gradient-to-b from-[#121212] to-[#1f1f1f] animate-pulse" />
                 )
             })}
 

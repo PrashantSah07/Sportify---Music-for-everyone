@@ -11,13 +11,12 @@ import { useDispatch } from 'react-redux';
 import { FaArrowDownLong } from "react-icons/fa6";
 import Loading4 from '@/components/Loading4';
 import CardCollection from '@/components/CardCollection';
-import Error from '@/components/error';
+import Error from '@/components/Error';
 import BottomHeader from '@/components/BottomHeader';
 
-const page = () => {
+const Page = () => {
     const { playlistID } = useParams();
     const { data, error, loading } = useFetch(`https://discoveryprovider.audius.co/v1/tracks/${playlistID}`);
-    console.log(data)
     const [toggle, setToggle] = useState(false);
     const [isSticky, setIsSticky] = useState(false)
 
@@ -53,7 +52,7 @@ const page = () => {
                 <SideHeader toggle={toggle} />
                 <div className={`flex w-full flex-col relative gap-1 mx-auto duration-200 md:mb-2 md:mr-2 overflow-x-hidden ${toggle ? 'md:ml-65.5' : 'md:ml-18'}`}>
                     <SideHeaderToggle show={true} toggle={toggle} setToggle={setToggle} />
-                    <div className='bg-gradient-to-b from-[#4A3690] to-[#121212] flex flex-col gap-5 rounded-sm md:mt-16 md:pb-46 pb-40 h-screen overflow-auto cursor-scroll' onScroll={handleScroll}>
+                    <div className='bg-gradient-to-b from-[#4A3690] to-[#121212] flex flex-col gap-5 rounded-sm md:mt-16 md:pb-46 pb-40 h-screen overflow-auto cursor-scroll scrollbar-hide' onScroll={handleScroll}>
 
                         {error ? (
                             <Error />
@@ -90,9 +89,10 @@ const page = () => {
                                             </button>
                                         </div>
                                         <div className='sm:p-6 p-3'>
-                                            <CardCollection heading='Romantic Hits' api={'https://discoveryprovider2.audius.co/v1/tracks/search?query=romantic hits&app_name=MyApp'} />
-                                            <CardCollection heading='Party' api={'https://discoveryprovider2.audius.co/v1/tracks/search?query=party&app_name=MyApp'} />
-                                            <CardCollection heading='Bollywood' api={'https://discoveryprovider2.audius.co/v1/tracks/search?query=bollywood&app_name=MyApp'} />
+                                            <CardCollection heading='City Nights' api={'https://discoveryprovider2.audius.co/v1/tracks/search?query=city nights&app_name=MyApp'} />
+                                            <CardCollection heading='Space Odyssey' api={'https://discoveryprovider2.audius.co/v1/tracks/search?query=space odyssey&app_name=MyApp'} />
+                                            <CardCollection heading='Classical' api={'https://discoveryprovider2.audius.co/v1/tracks/search?query=classical&app_name=MyApp'} />
+                                            <CardCollection heading='Electronic' api={'https://discoveryprovider2.audius.co/v1/tracks/search?query=electronic&app_name=MyApp'} />
                                             <CardCollection heading='90s Classics' api={'https://discoveryprovider2.audius.co/v1/tracks/search?query=90s classics&app_name=MyApp'} />
                                             <CardCollection heading='LoFi Chill' api={'https://discoveryprovider2.audius.co/v1/tracks/search?query=Lofi chill&app_name=MyApp'} />
                                         </div>
@@ -104,10 +104,10 @@ const page = () => {
                     </div>
                 </div>
             </div>
-            <SongPlayBar img='' name='' songName='' />
+            <SongPlayBar />
             <BottomHeader />
         </div>
     )
 }
 
-export default page
+export default Page

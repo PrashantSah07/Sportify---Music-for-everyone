@@ -5,7 +5,7 @@ import SideHeaderToggle from '@/components/SideHeaderToggle';
 import SongPlayBar from '@/components/SongPlayBar';
 import React, { useState } from 'react'
 
-const page = () => {
+const Page = () => {
     const [toggle, setToggle] = useState(false);
     return (
         <div className=''>
@@ -13,15 +13,15 @@ const page = () => {
                 <SideHeader toggle={toggle} />
                 <div className={`flex w-full flex-col relative gap-1 mx-auto duration-200 md:mb-2 md:mr-2 overflow-x-hidden ${toggle ? 'md:ml-65.5' : 'md:ml-18'}`}>
                     <SideHeaderToggle show={true} toggle={toggle} setToggle={setToggle} />
-                    <div className='bg-[#121212] flex flex-col gap-10 py-4 px-6 pt-4 rounded-sm md:mt-16 md:pb-46 pb-30 h-screen overflow-auto cursor-scroll'>
+                    <div className='bg-[#121212] flex flex-col gap-10 py-4 px-6 pt-4 rounded-sm md:mt-16 md:pb-46 pb-30 h-screen overflow-auto cursor-scroll scrollbar-hide'>
 
                     </div>
                 </div>
             </div>
-            <SongPlayBar img='' name='' songName='' />
+            <SongPlayBar />
             <BottomHeader />
         </div>
     )
 }
 
-export default page;
+export default Page;

@@ -7,7 +7,6 @@ import LibraryIcon from '@/assets/library-icon.svg'
 import HomeIcon from '@/assets/home-icon.svg'
 import { LuSearch } from "react-icons/lu";
 import { FiPlus } from "react-icons/fi";
-import { FaHeart } from "react-icons/fa";
 
 const BottomHeader = () => {
     const pathName = usePathname();

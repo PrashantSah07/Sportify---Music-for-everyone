@@ -4,7 +4,7 @@ button {
   cursor: pointer;
 }
 
-body{
+body {
   background-color: black;
   color: white;
   overflow-y: hidden;
@@ -107,4 +107,31 @@ body{
 
 .sportifyUltra {
   font-family: 'SpotifyMix-Ultra', sans-serif;
+}
+
+/* Default mobile (<640px): hide scrollbar */
+.scrollbar-hide {
+  overflow: auto;
+  /* scroll enable */
+  -ms-overflow-style: none;
+  /* IE, Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari */
+}
+
+/* SM and up (>=640px): show scrollbar */
+@media (min-width: 640px) {
+  .scrollbar-hide {
+    -ms-overflow-style: auto;
+    scrollbar-width: auto;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: block;
+  }
 }
