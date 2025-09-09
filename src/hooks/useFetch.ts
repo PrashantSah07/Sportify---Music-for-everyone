@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 
 function useFetch(api: string) {
     const [data, setData] = useState([]);
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState(null);
+    const [loading, setLoading] = useState<boolean>(false);
+    const [error, setError] = useState<any | null >(null);
 
     useEffect(() => {
 

@@ -33,7 +33,7 @@ const CardCollection: React.FC<CardCollectionProp> = ({ heading = '', api }) => 
                     ) : (
                         <Carousel className="">
                             <CarouselContent>
-                                {data?.map((value, index) => (
+                                {data?.map((value:any, index) => (
                                     <CarouselItem key={index} className={index === 0 ? "pl-4" : ""}>
                                         <Card
                                             id={value.id}

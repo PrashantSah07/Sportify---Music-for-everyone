@@ -1,5 +1,4 @@
 'use client'
-import ArtistCollection from '@/components/ArtistCollection';
 import BottomHeader from '@/components/BottomHeader';
 import CardCollection from '@/components/CardCollection';
 import SideHeader from '@/components/SideHeader'
@@ -17,7 +16,6 @@ const page = () => {
           <SideHeaderToggle show={true} toggle={toggle} setToggle={setToggle} />
           <div className='bg-[#121212] flex flex-col gap-10 py-4 px-6 pt-4 rounded-sm md:mt-16 md:pb-46 pb-35 h-screen overflow-auto cursor-scroll'>
             <CardCollection heading={'Trending Songs'} api={'https://discoveryprovider.audius.co/v1/tracks/trending?time=week'} />
-            {/* <ArtistCollection heading={'Popular artist'} api={'https://discoveryprovider.audius.co/v1/users/search?query=arijit'} /> */}
             <CardCollection heading={'Trending Songs This Month'} api={'https://discoveryprovider.audius.co/v1/tracks/trending?time=month'} />
             <CardCollection heading={'Trending Songs'} api={'https://discoveryprovider.audius.co/v1/tracks/search?query=mai kaha kharab hoon mai toh lajawaab hoon&app_name=prashant'} />
           </div>

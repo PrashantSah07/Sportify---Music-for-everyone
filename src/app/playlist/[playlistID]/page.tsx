@@ -10,7 +10,6 @@ import { FaPlay } from 'react-icons/fa';
 import { useDispatch } from 'react-redux';
 import { FaArrowDownLong } from "react-icons/fa6";
 import Loading4 from '@/components/Loading4';
-import { Clock3 } from 'lucide-react';
 import CardCollection from '@/components/CardCollection';
 import Error from '@/components/error';
 import BottomHeader from '@/components/BottomHeader';
