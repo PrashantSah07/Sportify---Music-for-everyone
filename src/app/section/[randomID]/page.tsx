@@ -13,7 +13,7 @@ import React, { useEffect, useState } from 'react';
 
 const Page = () => {
     const { randomID } = useParams();
-    const { data, error, loading } = useFetch(`https://discoveryprovider.audius.co/v1/tracks/trending?time=week`);
+    const { data, error, loading } = useFetch(`https://discoveryprovider2.audius.co/v1/tracks/search?query=${randomID}&app_name=MyApp`);
 
 
     const cleanTitle = randomID.replaceAll('-', ' ')
@@ -27,9 +27,9 @@ const Page = () => {
     return <div className=''>
         <div className='flex gap-4'>
             <SideHeader toggle={toggle} />
-            <div className={`flex w-full flex-col relative gap-1 mx-auto duration-200 mb-2 mr-2 overflow-x-hidden ${toggle ? 'ml-65.5' : 'ml-18'}`}>
+            <div className={`flex w-full flex-col relative gap-1 mx-auto duration-200 md:mb-2 md:mr-2 overflow-x-hidden ${toggle ? 'md:ml-65.5' : 'md:ml-18'}`}>
                 <SideHeaderToggle show={true} toggle={toggle} setToggle={setToggle} />
-                <div className='bg-[#121212] flex flex-col gap-5 pt-15 px-6 rounded-sm mt-16 pb-46 h-screen overflow-auto cursor-scroll'>
+                <div className='bg-[#121212] flex flex-col gap-5 pt-15 lg:px-6 px-3 rounded-sm md:mt-16 md:pb-46 pb-40 h-screen overflow-auto cursor-scroll'>
 
                     {error ? (
                         <Error />
@@ -37,11 +37,11 @@ const Page = () => {
                         <>
                             <h1 className="text-[32px] sportifyBold">{cleanTitle1}</h1>
                             {loading ? (
-                                <div className={`grid ${toggle ? 'grid-cols-6' : 'grid-cols-7'} items-center flex-wrap h-fit gap-10 gap-y-5`}>
+                                <div className={`md:grid ${toggle ? '2xl:grid-cols-6 xl:grid-cols-5 lg:grid-cols-4 md:grid-cols-3' : '2xl:grid-cols-7 xl:grid-cols-6 lg:grid-cols-5 md:grid-cols-4 grid-cols-3'}flex items-center flex-wrap h-fit gap-10 gap-y-5`}>
                                     <Loading2 loadingCount={20} />
                                 </div>
                             ) : (
-                                <div className={`grid ${toggle ? 'grid-cols-6' : 'grid-cols-7'} items-center h-fit gap-y-5`}>
+                                <div className={`md:grid ${toggle ? '2xl:grid-cols-6 xl:grid-cols-5 lg:grid-cols-4 grid-cols-3' : '2xl:grid-cols-7 xl:grid-cols-6 lg:grid-cols-5 md:grid-cols-4 grid-cols-3'} flex flex-wrap items-center h-fit gap-y-5`}>
                                     {data?.map((value, index) => {
                                         return <Card
                                             key={index}

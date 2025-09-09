@@ -48,8 +48,8 @@ const CardCollection: React.FC<CardCollectionProp> = ({ heading = '', api }) => 
                                     </CarouselItem>
                                 ))}
                             </CarouselContent>
-                            <CarouselPrevious />
-                            <CarouselNext />
+                            <span className='hidden sm:flex'><CarouselPrevious /></span>
+                            <span className='hidden sm:flex'><CarouselNext /></span>
                         </Carousel>
                     )}
                 </>

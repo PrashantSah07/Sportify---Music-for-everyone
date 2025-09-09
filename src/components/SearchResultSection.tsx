@@ -396,18 +396,18 @@ const SearchResultSection: React.FC<SearchResultSectionProp> = ({ showCard, setS
 
     if ((!loading && !showCard) && (!data || data.length === 0)) {
         return <div className='flex items-center justify-center flex-col gap-2 min-h-[70vh]'>
-            <h1 className='sportifyBold text-[28px] text-center'>Couldn't find anything matching your search.</h1>
+            <h1 className='sportifyBold text-[28px] text-center px-5'>Couldn't find anything matching your search.</h1>
         </div>
-    }       
+    }
 
 
     return (
         <>
             {showCard ?
-                <div className='flex flex-col gap-10 py-4 px-6 pt-15'>
+                <div className='flex flex-col gap-10 py-4 sm:px-6 px-3 pt-15 md:pb-0 pb-30'>
                     {showCard && <div className='flex flex-col gap-5'>
                         <h1 className="text-[22px] sportifyBold">Start browsing</h1>
-                        <div className='flex flex-wrap items-center gap-6'>
+                        <div className='grid lg:grid-cols-4 sm:grid-cols-3 grid-cols-2 items-center sm:gap-6 gap-3'>
                             {items.map((value, index) => {
                                 return <BrowsingCard key={index} title={value.title} src={value.src} bgColor={value.bgColor} />
                             })}
@@ -416,7 +416,7 @@ const SearchResultSection: React.FC<SearchResultSectionProp> = ({ showCard, setS
                     }
                     {showCard && <div className='flex flex-col gap-5'>
                         <h1 className="text-[22px] sportifyBold">Browse all</h1>
-                        <div className='flex flex-wrap items-center gap-6'>
+                        <div className='grid lg:grid-cols-4 sm:grid-cols-3 grid-cols-2 items-center sm:gap-6 gap-3'>
                             {items2.map((value, index) => {
                                 return <BrowsingCard key={index} title={value.title} src={value.src} bgColor={value.bgColor} />
                             })}
@@ -428,7 +428,7 @@ const SearchResultSection: React.FC<SearchResultSectionProp> = ({ showCard, setS
                     {error ? <Error /> :
                         <>
                             {loading ? <Loading3 /> :
-                                <div className="flex flex-col w-full">
+                                <div className="flex flex-col w-full md:pb-0 pb-20">
                                     {data.length > 0 && (
                                         <div className="relative w-full rounded-sm overflow-hidden">
                                             <img
@@ -439,16 +439,16 @@ const SearchResultSection: React.FC<SearchResultSectionProp> = ({ showCard, setS
                                             <div className="absolute inset-0 bg-gradient-to-tr from-black/100 via-black/40 to-transparent">
                                             </div>
 
-                                            <div className="absolute bottom-6 left-5 flex flex-col gap-5">
-                                                <h1 className="text-8xl sportifyExtrabold text-white line-clamp-1">
+                                            <div className="absolute bottom-6 sm:left-5 left-3 flex flex-col gap-5">
+                                                <h1 className="xl:text-8xl lg:text-7xl md:text-6xl text-5xl sportifyExtrabold text-white md:line-clamp-1 line-clamp-2">
                                                     {data[0]?.title}
                                                 </h1>
                                                 <p className='sportifyMedium text-[15px]'>{data[0]?.play_count} play count</p>
                                             </div>
                                         </div>
                                     )}
-                                    <div className="flex flex-col gap-8 bg-gradient-to-b from-[#421e1a] to-[#121212] p-6">
-                                        <div className='flex items-center gap-6'>
+                                    <div className="flex flex-col gap-8 bg-gradient-to-b from-[#421e1a] to-[#121212] sm:p-6 p-3">
+                                        <div className='flex items-center sm:gap-6 gap-3.5'>
                                             <button className='flex justify-center items-center bottom-2 right-2 h-[55px] w-[55px] bg-green-500 rounded-full'
                                                 onClick={() => dispatchAudio()}><FaPlay size={20} color='black' />
                                             </button>
@@ -472,17 +472,17 @@ const SearchResultSection: React.FC<SearchResultSectionProp> = ({ showCard, setS
                                             <table className="w-full border-collapse">
                                                 <thead>
                                                     <tr className='border-b border-[#ffffff22] text-sm sportifyLight text-[#c1bbbb]'>
-                                                        <th className="text-left pl-4 py-1.5">#&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Title</th>
-                                                        <th className="text-left py-1.5">Mood</th>
-                                                        <th className="text-left py-1.5">Date added</th>
+                                                        <th className="flex items-center gap-5 text-left sm:pl-4 py-1.5"><span className='hidden lg:flex'>#</span>Title</th>
+                                                        <th className="hidden lg:table-cell text-left py-1.5">Mood</th>
+                                                        <th className="hidden lg:table-cell text-left py-1.5">Date added</th>
                                                         <th className="text-center py-1.5"><Clock3 size={17} /></th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
                                                     {data.slice(1).map((value, index) => (
                                                         <tr key={index} className="hover:bg-[#3b3a3a79] transition group">
-                                                            <td className="flex items-center gap-4 pl-6 py-2 relative">
-                                                                <div className="absolute left-3 top-5 w-6 flex justify-center">
+                                                            <td className="flex items-center sm:gap-4 gap-2 lg:pl-6 py-2 relative pr-2">
+                                                                <div className="absolute left-3 top-6 w-6 hidden lg:flex justify-center">
                                                                     <span className="sportifyMedium text-[#c1bbbb] group-hover:hidden">
                                                                         {index + 1}
                                                                     </span>
@@ -491,23 +491,23 @@ const SearchResultSection: React.FC<SearchResultSectionProp> = ({ showCard, setS
                                                                     </span>
                                                                 </div>
                                                                 <img
-                                                                    className="w-[40px] rounded-sm ml-6"
+                                                                    className="w-[40px] rounded-sm lg:ml-6 sm:ml-4"
                                                                     src={value?.artwork?.["1000x1000"]}
                                                                     alt=""
                                                                 />
                                                                 <div className='flex flex-col'>
                                                                     <Link href={`/playlist/${value?.id}`}>
-                                                                        <span className="sportifyMedium hover:underline">
+                                                                        <span className="sm:text-[16px] text-sm sportifyMedium hover:underline line-clamp-1">
                                                                             {value.title}
                                                                         </span>
                                                                     </Link>
-                                                                    <span className="text-[#c1bbbb] sportifyMedium">
+                                                                    <span className="sm:text-[16px] text-sm text-[#c1bbbb] sportifyMedium line-clamp-1">
                                                                         {value?.user?.name}
                                                                     </span>
                                                                 </div>
                                                             </td>
-                                                            <td className="text-left py-2 text-sm sportifyMedium text-[#c1bbbb]">{value?.mood || 'N/A'}</td>
-                                                            <td className="py-2 text-sm sportifyMedium text-[#c1bbbb]">{formatDate(value?.updated_at)}</td>
+                                                            <td className="hidden lg:table-cell text-left py-2 text-sm sportifyMedium text-[#c1bbbb]">{value?.mood || 'N/A'}</td>
+                                                            <td className="hidden lg:table-cell py-2 text-sm sportifyMedium text-[#c1bbbb]">{formatDate(value?.updated_at)}</td>
                                                             <td className="py-2 text-sm sportifyMedium text-[#c1bbbb]">{formatTime(value?.duration)}</td>
                                                         </tr>
                                                     ))}

@@ -141,10 +141,10 @@ const SongPlayBar: React.FC<SongPlayBarProp> = ({ img, songName, name }) => {
                 />
                 <div className='hidden lg:flex items-center gap-4 max-w-[300px] w-full'>
                     <img className='rounded-sm w-[52px] h-[52px] object-cover' src={imageURL || '/fallback-image.jpg'} alt="" />
-                    <div className='flex flex-col '>
-                        <span className="text-[14px] sportifyMedium line-clamp-1">
+                    <div className='flex flex-col w-full'>
+                        <span className="text-[14px] sportifyMedium line-clamp-1 w-full">
                             {songNames ? (
-                                <Link href={`/playlist/${trackId}`}><span className='hover:underline'>{songNames}</span></Link>
+                                <Link href={`/playlist/${trackId}`}><span className='hover:underline w-full'>{songNames}</span></Link>
                             ) : (
                                 "Unknown Title"
                             )}
@@ -191,12 +191,12 @@ const SongPlayBar: React.FC<SongPlayBarProp> = ({ img, songName, name }) => {
             </div>
 
             <div className={`fixed lg:hidden flex justify-between items-center md:bottom-0 bottom-14 z-10 bg-gradient-to-r ${randomColor} to-gray-900  px-3 py-2 max-w-[100vw] w-full`} onClick={() => setPhoneView(true)}>
-                <div className='flex items-center gap-4 max-w-[300px] w-full'>
+                <div className='flex items-center sm:gap-4 gap-2 max-w-[300px] w-full pr-2'>
                     <img className='rounded-sm w-[52px] h-[52px] object-cover' src={imageURL || '/fallback-image.jpg'} alt="" />
-                    <div className='flex flex-col ' onClick={(e) => e.stopPropagation()}>
-                        <span className="text-[14px] sportifyMedium line-clamp-1">
+                    <div className='flex flex-col w-full' onClick={(e) => e.stopPropagation()}>
+                        <span className="text-[14px] sportifyMedium line-clamp-1 w-full">
                             {songNames ? (
-                                <Link href={`/playlist/${trackId}`}><span className='hover:underline'>{songNames}</span></Link>
+                                <Link href={`/playlist/${trackId}`}><span className='hover:underline w-full'>{songNames}</span></Link>
                             ) : (
                                 "Unknown Title"
                             )}

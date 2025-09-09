@@ -27,7 +27,7 @@ const Card: React.FC<CardProp> = ({ id, playButton, setPlayButton, indexValue, i
     }
 
     return (
-        <div className="cursor-pointer w-[200px] h-[250px] duration-200 p-3 rounded-sm hover:bg-gradient-to-b from-[#121212] to-[#1f1f1f]" onMouseEnter={() => setPlayButton(indexValue)} onMouseLeave={() => setPlayButton(null)} onClick={() => router.push(`/playlist/${id}`)}>
+        <div className="cursor-pointer lg:w-[200px] w-[180px] lg:h-[250px] md:h-[230px] duration-200 md:p-3 p-1 rounded-sm hover:bg-gradient-to-b from-[#121212] to-[#1f1f1f]" onMouseEnter={() => setPlayButton(indexValue)} onMouseLeave={() => setPlayButton(null)} onClick={() => router.push(`/playlist/${id}`)}>
             <div className='relative'>
                 <img src={image} alt={title} className="w-full rounded-sm " />
                 <AnimatePresence>
