@@ -6,11 +6,11 @@ import Loading from '@/components/Loading';
 import Link from 'next/link';
 
 type CardCollectionProp = {
-    heading: string,
+    heading?: string,
     api: string,
 }
 
-const CardCollection: React.FC<CardCollectionProp> = ({ heading, api }) => {
+const CardCollection: React.FC<CardCollectionProp> = ({ heading = '', api }) => {
     const cleanTitle = heading.toLowerCase().replaceAll(' ', '-');
 
     const [playButton, setPlayButton] = useState(null);

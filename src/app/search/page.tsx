@@ -4,6 +4,7 @@ import SideHeader from '@/components/SideHeader'
 import SongPlayBar from '@/components/SongPlayBar';
 import React, { useState } from 'react'
 import SearchResultSection from '@/components/SearchResultSection';
+import BottomHeader from '@/components/BottomHeader';
 
 const page = () => {
     const [toggle, setToggle] = useState(false);
@@ -21,6 +22,7 @@ const page = () => {
                 </div>
             </div>
             <SongPlayBar img='' name='' songName='' />
+            <BottomHeader />
         </div>
     )
 }

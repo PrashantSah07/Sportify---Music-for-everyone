@@ -60,6 +60,9 @@ import Error from '@/components/error'
 import { addAudio } from '@/redux/slices/audioSlice';
 import { FaPlay } from 'react-icons/fa6';
 import Link from 'next/link';
+import { Clock3 } from 'lucide-react';
+import CardCollection from './CardCollection';
+import Loading3 from './Loading3';
 
 type SearchResultSectionProp = {
     showCard: boolean,
@@ -379,6 +382,25 @@ const SearchResultSection: React.FC<SearchResultSectionProp> = ({ showCard, setS
         dispatch(addAudio(data[0]));
     }
 
+    function formatDate(dateString: string): string {
+        const date: Date = new Date(dateString);
+        const options: Intl.DateTimeFormatOptions = { month: "long", day: "numeric", year: "numeric" };
+        return date.toLocaleDateString("en-US", options);
+    }
+
+    const formatTime = (time: number) => {
+        const mins = Math.floor(time / 60)
+        const secs = Math.floor(time % 60)
+        return `${mins}:${secs.toString().padStart(2, '0')}`
+    }
+
+    if ((!loading && !showCard) && (!data || data.length === 0)) {
+        return <div className='flex items-center justify-center flex-col gap-2 min-h-[70vh]'>
+            <h1 className='sportifyBold text-[28px] text-center'>Couldn't find anything matching your search.</h1>
+        </div>
+    }       
+
+
     return (
         <>
             {showCard ?
@@ -405,7 +427,7 @@ const SearchResultSection: React.FC<SearchResultSectionProp> = ({ showCard, setS
                 <div>
                     {error ? <Error /> :
                         <>
-                            {loading ? <h1>Loading</h1> :
+                            {loading ? <Loading3 /> :
                                 <div className="flex flex-col w-full">
                                     {data.length > 0 && (
                                         <div className="relative w-full rounded-sm overflow-hidden">
@@ -418,7 +440,7 @@ const SearchResultSection: React.FC<SearchResultSectionProp> = ({ showCard, setS
                                             </div>
 
                                             <div className="absolute bottom-6 left-5 flex flex-col gap-5">
-                                                <h1 className="text-8xl sportifyExtrabold text-white">
+                                                <h1 className="text-8xl sportifyExtrabold text-white line-clamp-1">
                                                     {data[0]?.title}
                                                 </h1>
                                                 <p className='sportifyMedium text-[15px]'>{data[0]?.play_count} play count</p>
@@ -447,22 +469,54 @@ const SearchResultSection: React.FC<SearchResultSectionProp> = ({ showCard, setS
                                                 <h1 className='sportifyBold text-[24px]'>Recommended</h1>
                                                 <p className='sportifyMedium text-sm -mt-1 text-gray-400'>Based on this song</p>
                                             </div>
-                                            <div className='flex flex-col flex-wrap gap-4 pl-3'>
-                                                {data.slice(1).map((value, index) => (
-                                                    <div key={index} className="flex items-center gap-3 group hover:bg-[#3b3a3a79] pr-4 pl-12 py-2 rounded-sm relative">
-                                                        <div className='absolute left-4'>
-                                                            <span className='sportifyMedium text-gray-400 pr-1.5 group-hover:hidden'>{index + 1}</span>
-                                                            <span className='hidden group-hover:flex sportifyMedium text-gray-400 pr-1.5'><FaPlay size={16} color='white' /></span>
-                                                        </div>
-                                                        <img
-                                                            className="w-[40px] rounded-sm"
-                                                            src={value?.artwork?.["1000x1000"]}
-                                                            alt=""
-                                                        />
-                                                        <Link href={`/playlist/${value?.id}`}><span className='sportifyMedium hover:underline'>{value.title}</span></Link>
-                                                    </div>
-                                                ))}
-                                            </div>
+                                            <table className="w-full border-collapse">
+                                                <thead>
+                                                    <tr className='border-b border-[#ffffff22] text-sm sportifyLight text-[#c1bbbb]'>
+                                                        <th className="text-left pl-4 py-1.5">#&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Title</th>
+                                                        <th className="text-left py-1.5">Mood</th>
+                                                        <th className="text-left py-1.5">Date added</th>
+                                                        <th className="text-center py-1.5"><Clock3 size={17} /></th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    {data.slice(1).map((value, index) => (
+                                                        <tr key={index} className="hover:bg-[#3b3a3a79] transition group">
+                                                            <td className="flex items-center gap-4 pl-6 py-2 relative">
+                                                                <div className="absolute left-3 top-5 w-6 flex justify-center">
+                                                                    <span className="sportifyMedium text-[#c1bbbb] group-hover:hidden">
+                                                                        {index + 1}
+                                                                    </span>
+                                                                    <span className="hidden group-hover:flex">
+                                                                        <FaPlay size={15} color="white" />
+                                                                    </span>
+                                                                </div>
+                                                                <img
+                                                                    className="w-[40px] rounded-sm ml-6"
+                                                                    src={value?.artwork?.["1000x1000"]}
+                                                                    alt=""
+                                                                />
+                                                                <div className='flex flex-col'>
+                                                                    <Link href={`/playlist/${value?.id}`}>
+                                                                        <span className="sportifyMedium hover:underline">
+                                                                            {value.title}
+                                                                        </span>
+                                                                    </Link>
+                                                                    <span className="text-[#c1bbbb] sportifyMedium">
+                                                                        {value?.user?.name}
+                                                                    </span>
+                                                                </div>
+                                                            </td>
+                                                            <td className="text-left py-2 text-sm sportifyMedium text-[#c1bbbb]">{value?.mood || 'N/A'}</td>
+                                                            <td className="py-2 text-sm sportifyMedium text-[#c1bbbb]">{formatDate(value?.updated_at)}</td>
+                                                            <td className="py-2 text-sm sportifyMedium text-[#c1bbbb]">{formatTime(value?.duration)}</td>
+                                                        </tr>
+                                                    ))}
+                                                </tbody>
+                                            </table>
+
+                                        </div>
+                                        <div className='mt-5'>
+                                            <CardCollection heading={'You might also like'} api={'https://discoveryprovider2.audius.co/v1/tracks/search?query=i am lost&app_name=MyApp'} />
                                         </div>
                                     </div>
                                 </div>

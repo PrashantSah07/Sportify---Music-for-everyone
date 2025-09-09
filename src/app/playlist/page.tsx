@@ -1,0 +1,27 @@
+'use client'
+import BottomHeader from '@/components/BottomHeader';
+import SideHeader from '@/components/SideHeader'
+import SideHeaderToggle from '@/components/SideHeaderToggle';
+import SongPlayBar from '@/components/SongPlayBar';
+import React, { useState } from 'react'
+
+const page = () => {
+    const [toggle, setToggle] = useState(false);
+    return (
+        <div className=''>
+            <div className='flex gap-4'>
+                <SideHeader toggle={toggle} />
+                <div className={`flex w-full flex-col relative gap-1 mx-auto duration-200 mb-2 mr-2 overflow-x-hidden ${toggle ? 'ml-65.5' : 'ml-18'}`}>
+                    <SideHeaderToggle show={true} toggle={toggle} setToggle={setToggle} />
+                    <div className='bg-[#121212] flex flex-col gap-10 py-4 px-6 pt-4 rounded-sm mt-16 pb-46 h-screen overflow-auto cursor-scroll'>
+
+                    </div>
+                </div>
+            </div>
+            <SongPlayBar img='' name='' songName='' />
+            <BottomHeader />
+        </div>
+    )
+}
+
+export default page;

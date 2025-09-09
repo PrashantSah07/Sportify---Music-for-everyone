@@ -1,5 +1,7 @@
 'use client'
-import Card from '@/components/Card'; 2
+import BottomHeader from '@/components/BottomHeader';
+import Card from '@/components/Card'; import Error from '@/components/error';
+2
 import Loading2 from '@/components/Loading2';
 import SideHeader from '@/components/SideHeader';
 import SideHeaderToggle from '@/components/SideHeaderToggle';
@@ -17,7 +19,7 @@ const Page = () => {
     const cleanTitle = randomID.replaceAll('-', ' ')
     const cleanTitle1 = cleanTitle.split(' ').map((value: any) => value.charAt(0).toUpperCase() + value.substring(1)).join(' ')
     useEffect(() => {
-        document.title = `Sportify - ${cleanTitle1}`; 
+        document.title = `Sportify - ${cleanTitle1}`;
     }, [randomID]);
 
     const [toggle, setToggle] = useState(false);
@@ -30,16 +32,16 @@ const Page = () => {
                 <div className='bg-[#121212] flex flex-col gap-5 pt-15 px-6 rounded-sm mt-16 pb-46 h-screen overflow-auto cursor-scroll'>
 
                     {error ? (
-                        <h1 className="text-red-500 text-[32px] sportifyBold text-center">{error.message}</h1>
+                        <Error />
                     ) : (
                         <>
                             <h1 className="text-[32px] sportifyBold">{cleanTitle1}</h1>
                             {loading ? (
-                                <div className={`grid ${toggle? 'grid-cols-6': 'grid-cols-7'} items-center flex-wrap h-fit gap-10 gap-y-5`}>
+                                <div className={`grid ${toggle ? 'grid-cols-6' : 'grid-cols-7'} items-center flex-wrap h-fit gap-10 gap-y-5`}>
                                     <Loading2 loadingCount={20} />
                                 </div>
                             ) : (
-                                <div className={`grid ${toggle? 'grid-cols-6': 'grid-cols-7'} items-center h-fit gap-y-5`}>
+                                <div className={`grid ${toggle ? 'grid-cols-6' : 'grid-cols-7'} items-center h-fit gap-y-5`}>
                                     {data?.map((value, index) => {
                                         return <Card
                                             key={index}
@@ -62,6 +64,7 @@ const Page = () => {
             </div>
         </div>
         <SongPlayBar img='' name='' songName='' />
+        <BottomHeader />
     </div>;
 };
 

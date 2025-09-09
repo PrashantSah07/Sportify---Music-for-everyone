@@ -19,7 +19,7 @@ const SideHeader: React.FC<SideHeaderProps> = ({ toggle }) => {
     const [pathName, setPathName] = useState(usePathname());
 
     return (
-        <div className={`sportifyMedium flex flex-col justify-between  pt-5 pb-30 h-[100vh] rounded-sm fixed  top-2 left-1 z-10 bg-[#121212] text-white w-full ${toggle ? 'max-w-[250px] px-3' : 'max-w-[60px] items-center'} transition-width duration-200 ease-in-out`}>
+        <div className={`sportifyMedium hidden md:flex flex-col justify-between  pt-5 pb-30 h-[100vh] rounded-sm fixed  top-2 left-1 z-10 bg-[#121212] text-white w-full ${toggle ? 'max-w-[250px] px-3' : 'max-w-[60px] items-center'} transition-width duration-200 ease-in-out`}>
             <div className={`flex flex-col gap-1 ${toggle ? 'items-start' : 'items-center'}`}>
                 <button className='flex items-center gap-2 mb-4'>
                     <Sportify className="text-green-500 h-10 w-10" />
