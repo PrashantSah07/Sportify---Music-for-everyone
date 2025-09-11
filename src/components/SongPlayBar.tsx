@@ -73,7 +73,6 @@ const SongPlayBar = () => {
     const toggleMute = () => {
         if (!audioRef.current) return;
         audioRef.current.muted = !audioRef.current.muted;
-        console.log(audioRef.current.muted)
         setIsMuted(audioRef.current.muted);
     };
 
@@ -137,7 +136,7 @@ const SongPlayBar = () => {
                     <img className='rounded-sm w-[52px] h-[52px] object-cover' src={imageURL || '/fallback-image.jpg'} alt="" />
                     <div className='flex flex-col w-full'>
                         <span className="text-[14px] sportifyMedium line-clamp-1 w-full">
-                            {songNames ? (
+                            {songNames || trackId ? (
                                 <Link href={`/playlist/${trackId}`}><span className='hover:underline w-full'>{songNames}</span></Link>
                             ) : (
                                 "Unknown Title"

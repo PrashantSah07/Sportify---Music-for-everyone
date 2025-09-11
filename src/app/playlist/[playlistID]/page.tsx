@@ -37,7 +37,6 @@ const Page = () => {
     }
 
     const handleScroll = (e: any) => {
-        console.log(e.currentTarget.scrollTop);
         if (e.currentTarget.scrollTop > 300) {
             setIsSticky(true);
         } else {

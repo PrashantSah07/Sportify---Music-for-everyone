@@ -356,7 +356,6 @@ const SearchResultSection: React.FC<SearchResultSectionProp> = ({ showCard, setS
     ];
 
     const inputValue = useSelector((state:any) => state.input.value);
-    console.log(inputValue)
 
     useEffect(() => {
         if (inputValue === '') {
@@ -364,7 +363,6 @@ const SearchResultSection: React.FC<SearchResultSectionProp> = ({ showCard, setS
         } else {
             setShowCard(false)
         }
-        console.log(inputValue);
     }, [inputValue]);
 
 
@@ -373,8 +371,6 @@ const SearchResultSection: React.FC<SearchResultSectionProp> = ({ showCard, setS
         : null;
 
     const { data, error, loading } = useFetch(url);
-    console.log(data);
-
 
     const dispatch = useDispatch();
 

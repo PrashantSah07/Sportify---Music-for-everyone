@@ -4,8 +4,16 @@ interface AudioState {
     data: Record<string, any>;
 }
 
+const getInitialData = () => {
+    if (typeof window !== "undefined") {
+        const saved = localStorage.getItem("data");
+        return saved ? JSON.parse(saved) : {};
+    }
+    return {};
+};
+
 const initialState: AudioState = {
-    data: {}
+    data: getInitialData(),
 };
 
 const counterSlice = createSlice({
@@ -19,5 +27,5 @@ const counterSlice = createSlice({
 })
 
 export const { addAudio } = counterSlice.actions
-export default counterSlice.reducer
+export default counterSlice.reducer;
 

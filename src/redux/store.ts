@@ -10,3 +10,6 @@ const store = configureStore({
 })
 
 export default store;
+store.subscribe(() => {
+    localStorage.setItem("data", JSON.stringify(store.getState().audio.data));
+});
